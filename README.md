@@ -1,62 +1,35 @@
-# Zeus - High-Performance Workout Tracker
+# Zeus
 
-Zeus is a premium, high-performance Progressive Web App (PWA) designed for serious lifters. Focus on your progression, optimize your sessions, and master your gains with a streamlined, mobile-first interface.
+**A workout tracker for lifters who train with double progression and RIR.**
+*Application mobile de suivi de musculation (iOS / Android), React Native + Expo.*
 
-![Zeus Banner](https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop)
+## What it does
+- **Session flow built for the gym floor**: big touch targets, haptics, a rest timer that lives in a Dynamic Island-style pill, swipe to edit a set.
+- **Automatic progression coaching**: after each session the app tells you whether to add weight, add reps, or deload, based on reps hit and RIR (reps in reserve), and flags stagnation over consecutive sessions.
+- **Offline-first**: sessions are saved locally (MMKV) and synced to Supabase when signed in.
+- **History** of past sessions and personal records.
+- **Custom design system** ("Athletic Stealth" dark theme, typography and colour tokens): see [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
-## ✨ Features
+## Stack
+React Native 0.81 (New Architecture) · Expo 54 · Expo Router · TypeScript · NativeWind (Tailwind) · Reanimated 4 · Gesture Handler · @gorhom/bottom-sheet · TanStack Query · Zod · MMKV · Supabase (Auth, Postgres) · EAS Build
 
-- **Progressive Tracking**: Intelligently track sets, reps, and RIR (Reps In Reserve).
-- **Premium Design**: Sleek, wellness-studio aesthetic with high-contrast typography.
-- **Dynamic Session Flow**: Real-time rest timers and effortless exercise navigation.
-- **PWA Ready**: Install Zeus on your phone for a native app experience—offline support included.
-- **Stagnation Detection**: Visual cues when your progression slows down.
+## Structure
+```
+app/(tabs)/        session, history, settings screens (Expo Router)
+src/components/    ExerciseCard, ChargeStepper, RIRSelector, DynamicIslandPill, SessionSummary…
+src/lib/           progression rules, local + cloud storage, Supabase client
+src/context/       rest timer
+src/theme/         colour and typography tokens
+supabase/          database schema
+```
 
-## 🚀 Getting Started
+## Run locally
+```bash
+yarn install
+cp .env.example .env   # Supabase URL + anon key
+yarn start             # Expo dev server (iOS, Android or web)
+```
 
-### Prerequisites
+The first version was a React + Vite PWA; the app has since been migrated to React Native with Expo ([`MIGRATION-LOG.md`](MIGRATION-LOG.md)).
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/) or [Bun](https://bun.sh/)
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/BaptisteLac/Zeus.git
-   cd Zeus
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Setup environment variables:
-   ```bash
-   cp .env.example .env
-   ```
-   Add your Supabase URL and Anon Key (Publishable Key) to the `.env` file.
-
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-## 🛠 Tech Stack
-
-- **Framework**: React 18 + Vite
-- **Styling**: Tailwind CSS + Shadcn/UI
-- **Icons**: Lucide React
-- **PWA**: Vite PWA Plugin
-- **Validation**: Zod + React Hook Form
-
-## 📱 Installation (PWA)
-
-Zeus is a PWA. To install it on your device:
-
-- **iOS**: Open in Safari, tap "Share", then "Add to Home Screen".
-- **Android**: Open in Chrome, tap the three dots, then "Install app".
-
----
-
-*Built with passion for the iron progress.*
+Built by [Baptiste Lacoste](https://www.linkedin.com/in/lacostebaptiste).
