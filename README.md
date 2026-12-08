@@ -7,7 +7,7 @@
 - **Session flow built for the gym floor**: big touch targets, haptics, a rest timer that lives in a Dynamic Island-style pill, swipe to edit a set.
 - **Automatic progression coaching**: after each session the app tells you whether to add weight, add reps, or deload, based on reps hit and RIR (reps in reserve), and flags stagnation over consecutive sessions.
 - **Offline-first**: sessions are saved locally (MMKV) and synced to Supabase when signed in.
-- **History** of past sessions and personal records.
+- **History** of past sessions.
 - **Custom design system** ("Athletic Stealth" dark theme, typography and colour tokens): see [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ## Stack
